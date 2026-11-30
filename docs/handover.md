@@ -54,6 +54,8 @@ flowchart LR
 
 ## Facts the model must respect
 
+The core does not depend on one provider. Most facts below are limits of the Claude Code provider. The model keeps them behind a provider port.
+
 | Fact | Source |
 |---|---|
 | App archive exists only as a model tool | `02-lifecycle.md`, `07-providers.md` |
@@ -78,6 +80,18 @@ The review of the old orchestrator raised these questions. The domain model and 
 | 6 | Do the PRs of default decisions block an archive? | Use case "Archive" |
 | 7 | After a done item, show the next question, all questions, or ask? | Use case "Present questions" |
 | 8 | Notify levels: which messages reach the root at each level? | Delivery rules |
+
+## End of the migration
+
+The references to the old project help only during the migration. The migration ends when V1 is done: the app runs again in daily use. Then remove the references:
+
+| File | Remove |
+|---|---|
+| `AGENTS.md` | The "Migration only" rule |
+| `README.md` | "rebuilds the orchestrator of `MgCohen/playground`" |
+| `docs/handover.md` | This file. Move live facts to the domain model |
+| `docs/versions.md` | The non-goal "No code copied from the old project" |
+| `docs/inventory/` | Keep as an archive, or delete. The user decides |
 
 ## Open questions
 
