@@ -49,8 +49,9 @@ No runtime code in V0, except spikes that answer an open question of the model.
 | Plugin | Tools spawn, ask, answer, report. Hooks for delivery and lease |
 | CLI | `orch` for setup, status, questions, archive, doctor |
 | Status | Status and questions in the root chat and in the CLI |
+| Templates | Schema and render for each message kind |
 
-The V1 policy has no default answers by timeout. Each question waits for the user.
+The V1 policy has no default answers by timeout. Each question waits for the user. Reason: in real runs, the default answers went against the choice of the user.
 
 ## V2 Decisions and review
 
@@ -63,7 +64,7 @@ The V1 policy has no default answers by timeout. Each question waits for the use
 
 - HTTP API over the V1 and V2 use cases.
 - A minimal web inbox: open questions, status tree, answer in free text.
-- The template system for message kinds: schema, render and example for each kind.
+- The full template catalog: examples, views and the look of each kind.
 
 ## V4 Workflows
 
@@ -88,8 +89,3 @@ The V1 policy has no default answers by timeout. Each question waits for the use
 - No web UI. Reason: the chat and the CLI cover the daily use.
 - No workflow runs. Reason: the workflows never ran in real use.
 - No code copied from the old project. Reason: the new design starts from the model. Rules and tests may be copied as specifications.
-
-## Open questions
-
-- Does V1 need default answers, or can they wait for V2 as proposed?
-- Does the template system come in V1, because each message kind needs one form?
