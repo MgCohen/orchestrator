@@ -15,18 +15,11 @@ Read `docs/handover.md` before you change this repository. It gives the work ord
 |---|---|---|
 | Supervisor, store, policy | C# on .NET 10 | NUnit |
 | CLI `orch` | C# on .NET 10 | NUnit |
-| Plugin hooks and tools | TypeScript | Open question |
-| Message templates | JSON Schema | Through the C# and TypeScript tests |
+| Message templates | JSON Schema | NUnit |
 | Docs | Markdown, Mermaid diagrams | None |
 
-- Use TypeScript only for the plugin. Reason: the Claude Code engine runs only TypeScript hook modules.
-- Put each rule in C#. The plugin calls `orch` for a rule, or reads a template schema.
-- If a rule must run on both sides, give both sides the same test cases.
+The core does not depend on one provider. Each provider, for example Claude Code, gets its own part later, with its own stack.
 
 ## Writing
 
 Use the `writing` plugin for all text: replies, documents, commit messages and code comments.
-
-## Open questions
-
-- Test runner for the TypeScript plugin: `node --test` or a framework?

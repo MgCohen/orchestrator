@@ -81,7 +81,7 @@ The review of the old orchestrator raised these questions. The domain model and 
 
 ## End of the migration
 
-The references to the old project help only during the migration. When the user approves the V0 documents, remove them:
+The references to the old project help only during the migration. The migration ends when V1 is done: the app runs again in daily use. Then remove the references:
 
 | File | Remove |
 |---|---|
@@ -93,6 +93,5 @@ The references to the old project help only during the migration. When the user 
 
 ## Open questions
 
-- The trigger for "End of the migration": V0 approval, or the first real V1 run?
 - The scope of each version in `versions.md` is a proposal. The user confirms it after the domain model.
 - One writer or many writers for remote stores (`09-notion-api.md`).
