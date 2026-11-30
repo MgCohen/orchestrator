@@ -6,6 +6,19 @@ This repository rebuilds the session orchestrator from a domain model. The old o
 
 A user runs one root Claude Code session. The root splits a goal into child sessions. Each child does one task, asks the user questions through the root, and reports when it is done or blocked. A local supervisor keeps the state of all sessions, delivers messages between them, applies a decision policy and archives finished sessions.
 
+## Goals
+
+V1 is better than the old orchestrator when a real review run meets these targets. The "Today" values come from `docs/inventory/00-evidence.md`.
+
+| Goal | Today | Target |
+|---|---|---|
+| Root prompts with no new fact | 30 % (46 of 153) | Below 5 % |
+| Archive done on the first try | 5 of 13 | All, or one retry list item |
+| Permission prompts in a run | 1 after the settings fix | 0 |
+| Store and app disagree on archive | 5 sessions | 0 |
+| Defaults against the user choice | 3 of 3 | 0 (no defaults in V1) |
+| Open questions after a done item | Short list, no context | Next question in full |
+
 ## Sources
 
 | Source | Content |
@@ -16,6 +29,10 @@ A user runs one root Claude Code session. The root splits a goal into child sess
 | `docs/versions.md` | What goes into each version |
 | [Orchestrator Inventory](https://claude.ai/artifact/2yWbXLTBCmk2UwHDRFW8eL) | The same inventory as a page with tabs |
 | `MgCohen/playground`, folder `session-orchestrator/` | The old project: code, docs, tests, history |
+| [`decisions.md`](https://github.com/MgCohen/playground/blob/main/session-orchestrator/docs/decisions.md) | Old decisions and their reasons |
+| [`know-how.md`](https://github.com/MgCohen/playground/blob/main/session-orchestrator/docs/know-how.md) | Engine limits, settings history, test recipes |
+| [`store.md`](https://github.com/MgCohen/playground/blob/main/session-orchestrator/docs/store.md) | Old store contract and policy |
+| [`plan.md`](https://github.com/MgCohen/playground/blob/main/session-orchestrator/docs/plan.md) | Old findings and test results |
 
 Each module file has the same 7 sections: purpose, history, decisions, how it works, capabilities, problems, keep or change. Section 7 of each file ends with open questions for the domain model.
 
