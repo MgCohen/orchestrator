@@ -79,7 +79,20 @@ The review of the old orchestrator raised these questions. The domain model and 
 | 7 | After a done item, show the next question, all questions, or ask? | Use case "Present questions" |
 | 8 | Notify levels: which messages reach the root at each level? | Delivery rules |
 
+## End of the migration
+
+The references to the old project help only during the migration. When the user approves the V0 documents, remove them:
+
+| File | Remove |
+|---|---|
+| `AGENTS.md` | The "Migration only" rule |
+| `README.md` | "rebuilds the orchestrator of `MgCohen/playground`" |
+| `docs/handover.md` | This file. Move live facts to the domain model |
+| `docs/versions.md` | The non-goal "No code copied from the old project" |
+| `docs/inventory/` | Keep as an archive, or delete. The user decides |
+
 ## Open questions
 
+- The trigger for "End of the migration": V0 approval, or the first real V1 run?
 - The scope of each version in `versions.md` is a proposal. The user confirms it after the domain model.
 - One writer or many writers for remote stores (`09-notion-api.md`).
