@@ -1,0 +1,68 @@
+# Handover
+
+This repository rebuilds the session orchestrator from a domain model. The old orchestrator works, but real runs show too many low-value messages, an unreliable archive, permission refusals and default answers that the user did not trust. Start with the domain model (V0 in `versions.md`), not with code.
+
+## The product in one paragraph
+
+A user runs one root Claude Code session. The root splits a goal into child sessions. Each child does one task, asks the user questions through the root, and reports when it is done or blocked. A local supervisor keeps the state of all sessions, delivers messages between them, applies a decision policy and archives finished sessions.
+
+## Sources
+
+| Source | Content |
+|---|---|
+| `docs/inventory/overview.md` | Module map, the 8 user concerns with evidence, cross-cutting findings |
+| `docs/inventory/00-evidence.md` | Measured facts of two real runs |
+| `docs/inventory/01-…10-*.md` | One file for each module of the old project |
+| `docs/versions.md` | What goes into each version |
+| [Orchestrator Inventory](https://claude.ai/artifact/2yWbXLTBCmk2UwHDRFW8eL) | The same inventory as a page with tabs |
+| `MgCohen/playground`, folder `session-orchestrator/` | The old project: code, docs, tests, history |
+
+Each module file has the same 7 sections: purpose, history, decisions, how it works, capabilities, problems, keep or change. Section 7 of each file ends with open questions for the domain model.
+
+## Work order
+
+```mermaid
+flowchart LR
+  A["Read inventory"] --> B["Domain model"]
+  B --> C["Use cases"]
+  C --> D["API"]
+  D --> E["V1 first slice"]
+```
+
+1. Read `overview.md` and section 7 of each module file.
+2. Write `docs/domain-model.md`: aggregates, states, rules, events. The user reviews it.
+3. Write `docs/use-cases/`: one file for each use case. The user reviews them.
+4. Write `docs/api.md`: commands, events, queries. The user reviews it.
+5. Build the first slice of V1: spawn, ask, answer, done, archive.
+
+## Facts the model must respect
+
+| Fact | Source |
+|---|---|
+| App archive exists only as a model tool | `02-lifecycle.md`, `07-providers.md` |
+| `start_session` refuses in Remote Control turns | `07-providers.md` |
+| Auto mode refuses some app calls | `07-providers.md`, `08-cli.md` |
+| A `claude -p` turn cannot show a prompt | `08-cli.md` |
+| Each envelope to a live session starts a turn | `03-messages.md` |
+| Plugin hooks stop after about 10 s | `06-plugin.md` |
+| The user answers in free text or by voice | Old `AGENTS.md` |
+
+## Parked questions
+
+The review of the old orchestrator raised these questions. The domain model and the use cases decide them.
+
+| # | Question | Where |
+|---|---|---|
+| 1 | Which policy presets, and which one is the default? | Use case "Policy setup" |
+| 2 | Question order: FIFO, priority, or one for each session? | Question rules |
+| 3 | Policy setup at start: in the brief, a command, or both? | Use case "Policy setup" |
+| 4 | One allow list for all sessions, or one for each role? | Permissions |
+| 5 | Who archives a child: the parent, the child, or both in turn? | Use case "Archive" |
+| 6 | Do the PRs of default decisions block an archive? | Use case "Archive" |
+| 7 | After a done item, show the next question, all questions, or ask? | Use case "Present questions" |
+| 8 | Notify levels: which messages reach the root at each level? | Delivery rules |
+
+## Open questions
+
+- The scope of each version in `versions.md` is a proposal. The user confirms it after the domain model.
+- One writer or many writers for remote stores (`09-notion-api.md`).
