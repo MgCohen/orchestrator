@@ -54,6 +54,8 @@ flowchart LR
 
 ## Facts the model must respect
 
+The core does not depend on one provider. Most facts below are limits of the Claude Code provider. The model keeps them behind a provider port.
+
 | Fact | Source |
 |---|---|
 | App archive exists only as a model tool | `02-lifecycle.md`, `07-providers.md` |
